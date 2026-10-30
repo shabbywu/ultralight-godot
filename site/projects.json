@@ -8,19 +8,21 @@
       "en": "Functions & objects"
     },
     "description": {
-      "zh-CN": "从按钮悬停到 C# 回调。JavaScript 调用 Godot 方法并修改公开属性，原生标签立即反映变化。",
-      "en": "From button hover effects to C# callbacks. JavaScript calls Godot methods and updates a public property, reflected in a native label."
+      "zh-CN": "Godot HTML 与 C# 回调示例：JavaScript 调用 Godot 方法、绑定 C# 对象并修改公开属性，原生标签立即反映变化。",
+      "en": "A Godot HTML and C# callback example. JavaScript calls Godot methods, binds C# objects and updates a public property reflected in a native label."
     },
     "features": {
       "zh-CN": [
         "HTML / CSS",
         "Callable",
-        "C# 属性"
+        "C# 属性",
+        "JavaScript 绑定"
       ],
       "en": [
         "HTML / CSS",
         "Callable",
-        "C# properties"
+        "C# properties",
+        "JavaScript bindings"
       ]
     },
     "animation": "sample-1.webp",
@@ -38,19 +40,21 @@
       "en": "Equipment & inventory"
     },
     "description": {
-      "zh-CN": "穿戴装备、镶嵌宝石、拆分堆叠并绑定快捷栏。C# 后端拥有背包状态，Vue 界面在收到事件后更新展示副本。",
-      "en": "Equip relics, socket gems, split stacks and bind shortcuts. C# owns inventory state; the Vue interface refreshes detached copies after backend events."
+      "zh-CN": "Godot RPG 装备与背包 UI 示例：穿戴装备、镶嵌宝石、拆分堆叠并绑定快捷栏。C# 后端拥有背包状态，Vue 界面在收到事件后更新展示副本。",
+      "en": "A Godot RPG inventory UI example with equipment slots, gem sockets, stack splitting and shortcuts. C# owns inventory state while the Vue interface refreshes after backend events."
     },
     "features": {
       "zh-CN": [
         "网格拖拽",
         "后端事件",
-        "Vue"
+        "Vue",
+        "RPG 背包 UI"
       ],
       "en": [
         "Grid inventory",
         "Backend events",
-        "Vue"
+        "Vue",
+        "RPG inventory UI"
       ]
     },
     "animation": "sample-2.webp",
@@ -68,19 +72,21 @@
       "en": "A page in the world"
     },
     "description": {
-      "zh-CN": "让可滚动的网页成为 3D 场景的一部分。SubViewport 将界面渲染到网格材质，物理物体与网页在同一个世界中呈现。",
-      "en": "Put a scrollable page into a 3D world. A SubViewport supplies the mesh texture while physics objects share the scene."
+      "zh-CN": "Godot 3D HTML 界面示例：让可滚动的网页成为 3D 场景的一部分。SubViewport 将界面渲染到网格材质，物理物体与网页在同一个世界中呈现。",
+      "en": "A Godot 3D HTML UI example that places a scrollable web page inside a 3D world. SubViewport supplies the mesh texture while physics objects share the scene."
     },
     "features": {
       "zh-CN": [
         "SubViewport",
         "3D 材质",
-        "鼠标交互"
+        "鼠标交互",
+        "3D HTML UI"
       ],
       "en": [
         "SubViewport",
         "3D material",
-        "Mouse input"
+        "Mouse input",
+        "3D HTML UI"
       ]
     },
     "animation": "sample-3.webp",
@@ -98,19 +104,21 @@
       "en": "GPU / CPU rendering"
     },
     "description": {
-      "zh-CN": "在 SVG 与 Canvas 动画中切换 GPU 和 CPU 后端，查看实时画面、渲染统计与帧耗时曲线。",
-      "en": "Switch GPU and CPU backends with SVG and Canvas animation. Inspect live output, rendering statistics and the frame-time graph."
+      "zh-CN": "Godot GPU 渲染与性能基准示例：在 SVG 与 Canvas 动画中切换 GPU 和 CPU 后端，查看实时画面、渲染统计、FPS 与帧耗时曲线。",
+      "en": "A Godot GPU rendering and performance benchmark. Switch GPU and CPU backends with SVG and Canvas animation, then inspect FPS, rendering statistics and frame time."
     },
     "features": {
       "zh-CN": [
         "RenderingDevice",
         "Canvas / SVG",
-        "渲染统计"
+        "渲染统计",
+        "FPS 性能基准"
       ],
       "en": [
         "RenderingDevice",
         "Canvas / SVG",
-        "Render statistics"
+        "Render statistics",
+        "FPS benchmark"
       ]
     },
     "animation": "sample-4.webp",

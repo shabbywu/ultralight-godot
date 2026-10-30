@@ -307,6 +307,58 @@ def search_index(classes: tuple[ApiClass, ...] = CLASSES) -> list[dict[str, str]
     return entries
 
 
+def structured_data(
+    locale: str, title: str, description: str, section: str, canonical: str
+) -> str:
+    """Return JSON-LD for the page's most useful search result interpretation."""
+    language = "zh-CN" if locale == "zh-CN" else "en"
+    image = f"{SITE_URL}/assets/sample-1-poster.webp"
+    if section == "":
+        data = {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "@id": f"{canonical}#application",
+            "name": "ultralight-godot",
+            "url": canonical,
+            "description": description,
+            "applicationCategory": "GameDevelopmentApplication",
+            "operatingSystem": "Windows, Linux, macOS",
+            "softwareVersion": "Godot 4.3+",
+            "image": image,
+            "inLanguage": language,
+            "license": f"{REPOSITORY}/blob/main/LICENSE",
+            "codeRepository": REPOSITORY,
+            "author": {"@type": "Person", "name": "shabbywu", "url": "https://github.com/shabbywu"},
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        }
+    elif section.startswith("api/"):
+        data = {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            "@id": f"{canonical}#article",
+            "headline": title,
+            "url": canonical,
+            "description": description,
+            "image": image,
+            "inLanguage": language,
+            "isPartOf": {"@type": "SoftwareApplication", "name": "ultralight-godot", "url": f"{SITE_URL}/{locale}/"},
+            "author": {"@type": "Person", "name": "shabbywu", "url": "https://github.com/shabbywu"},
+        }
+    else:
+        data = {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": f"{canonical}#page",
+            "name": title,
+            "url": canonical,
+            "description": description,
+            "image": image,
+            "inLanguage": language,
+            "isPartOf": {"@type": "SoftwareApplication", "name": "ultralight-godot", "url": f"{SITE_URL}/{locale}/"},
+        }
+    return json_script(data)
+
+
 def sidebar(cls_name: str, t: dict[str, str]) -> str:
     """Render document navigation and a progressively enhanced search box."""
     links = (
@@ -454,12 +506,24 @@ def write_page(
         TITLE=e(title),
         DESCRIPTION=e(description),
         CANONICAL=e(f"{SITE_URL}/{locale}/{section}"),
+        ROBOTS="noindex,follow" if entry else "index,follow",
+        OG_IMAGE=e(f"{SITE_URL}/assets/sample-1-poster.webp"),
+        OG_IMAGE_ALT=e("ultralight-godot HTML interface running in Godot"),
+        OG_LOCALE="zh_CN" if locale == "zh-CN" else "en_US",
+        OG_ALTERNATE="en_US" if locale == "zh-CN" else "zh_CN",
+        SCHEMA=structured_data(
+            locale,
+            title,
+            description,
+            section,
+            f"{SITE_URL}/{locale}/{section}",
+        ),
         PREFIX=prefix,
         HOME=home,
         API=home + "api/",
         LICENSES=home + "licenses.html",
-        ZH_URL=prefix + "zh-CN/" + section,
-        EN_URL=prefix + "en/" + section,
+        ZH_URL=e(f"{SITE_URL}/zh-CN/{section}"),
+        EN_URL=e(f"{SITE_URL}/en/{section}"),
         LOCALE_NAV=links,
         CONTENT=content,
         MESSAGES=json_script(t),
@@ -483,6 +547,10 @@ def write_sitemap() -> None:
             url = ET.SubElement(sitemap, f"{{{namespace}}}url")
             ET.SubElement(url, f"{{{namespace}}}loc").text = (
                 f"{SITE_URL}/{locale}/{section}"
+            )
+            ET.SubElement(url, f"{{{namespace}}}changefreq").text = "weekly"
+            ET.SubElement(url, f"{{{namespace}}}priority").text = (
+                "1.0" if section == "" else "0.8" if section == "api/" else "0.6"
             )
             for alternate in LOCALES:
                 ET.SubElement(

@@ -4,10 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
+  <meta name="robots" content="{{ROBOTS}}">
+  <meta name="theme-color" content="#101214">
   <meta name="description" content="{{DESCRIPTION}}">
+  <meta property="og:site_name" content="ultralight-godot">
   <meta property="og:title" content="{{TITLE}}">
   <meta property="og:description" content="{{DESCRIPTION}}">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+  <meta property="og:image:alt" content="{{OG_IMAGE_ALT}}">
+  <meta property="og:locale" content="{{OG_LOCALE}}">
+  <meta property="og:locale:alternate" content="{{OG_ALTERNATE}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{TITLE}}">
+  <meta name="twitter:description" content="{{DESCRIPTION}}">
+  <meta name="twitter:image" content="{{OG_IMAGE}}">
   <title>{{TITLE}}</title>
   <link rel="canonical" href="{{CANONICAL}}">
   <link rel="alternate" hreflang="zh-CN" href="{{ZH_URL}}">
@@ -15,6 +27,7 @@
   <link rel="icon" href="{{PREFIX}}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{{PREFIX}}assets/style.css">
   <script src="{{PREFIX}}assets/app.js" defer></script>
+  <script type="application/ld+json">{{SCHEMA}}</script>
 </head>
 <body>
 <a class="skip" href="#content">{{skip}}</a>
